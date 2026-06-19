@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .inventory-page {
+      min-height: 100vh;
+      padding: 30px;
+      background: linear-gradient(135deg, #667eea, #764ba2, #6a11cb);
+    }
+
+    .inventory-wrapper {
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .inventory-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .inventory-logo {
+      color: white;
+      font-size: 2.2rem;
+      font-weight: bold;
+    }
+
+    .inventory-top-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .inventory-top-btn {
+      text-decoration: none;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      transition: 0.3s;
+    }
+
+    .inventory-top-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .inventory-home-btn {
+      background: #0d6efd;
+    }
+
+    .inventory-add-btn {
+      background: #28a745;
+    }
+
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .inventory-product-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      padding: 25px;
+      color: white;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .inventory-product-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .inventory-product-name {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .inventory-info {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .inventory-price {
+      margin-top: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffd43b;
+    }
+
+    .inventory-card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .inventory-action-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .inventory-action-btn:hover {
+      opacity: 0.9;
+    }
+
+    .inventory-view-btn {
+      background: #20c997;
+    }
+
+    .inventory-edit-btn {
+      background: #0d6efd;
+    }
+
+    .inventory-delete-btn {
+      background: #dc3545;
+    }
+
+    .inventory-empty-box {
+      max-width: 600px;
+      margin: 100px auto;
+      text-align: center;
+      color: white;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+    }
+
+    .inventory-empty-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .inventory-empty-box a {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      background: #28a745;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .inventory-page {
+        padding: 15px;
+      }
+      .inventory-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .inventory-card-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body class="inventory-page">
+  <div class="inventory-wrapper">
+    <div class="inventory-header">
+      <div class="inventory-logo">📦 Inventory Dashboard</div>
+      <div class="inventory-top-actions">
+        <a href="/" class="inventory-top-btn inventory-home-btn">🏠 Home</a>
+        <a href="/product/add" class="inventory-top-btn inventory-add-btn">➕ Add Product</a>
+      </div>
+    </div>
+    <% if(products.length > 0){ %>
+      <div class="inventory-grid">
+        <% products.forEach(product => { %>
+          <div class="inventory-product-card">
+            <div class="inventory-product-name"><%= product.name %></div>
+            <div class="inventory-info">📂 Category : <strong><%= product.category %></strong></div>
+            <div class="inventory-info">📊 Quantity : <strong><%= product.quantity %></strong></div>
+            <div class="inventory-price">₹ <%= product.price %></div>
+            <div class="inventory-card-actions">
+              <a href="/product/<%= product.id %>" class="inventory-action-btn inventory-view-btn">View</a>
+              <a href="/edit/<%= product.id %>" class="inventory-action-btn inventory-edit-btn">Update</a>
+              <a href="/delete/<%= product.id %>" class="inventory-action-btn inventory-delete-btn" onclick="return confirm('Delete this product?')">Delete</a>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="inventory-empty-box">
+        <h2>No Products Available</h2>
+        <p>Add your first inventory product.</p>
+        <a href="/product/add">Add Product</a>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

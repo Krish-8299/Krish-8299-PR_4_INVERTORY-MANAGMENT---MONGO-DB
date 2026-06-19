@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .inventory-page {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea, #764ba2, #6a11cb);
+    }
+
+    .inventory-form-card {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .inventory-title {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .inventory-field {
+      margin-bottom: 20px;
+    }
+
+    .inventory-label {
+      display: block;
+      color: white;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .inventory-input {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.18);
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .inventory-input::placeholder {
+      color: #e0e0e0;
+    }
+
+    .inventory-input:focus {
+      border: 2px solid #fff;
+    }
+
+    .inventory-form-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .inventory-submit {
+      flex: 1;
+      border: none;
+      padding: 15px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .inventory-submit:hover {
+      transform: translateY(-3px);
+    }
+
+    .inventory-save-btn {
+      background: #28a745;
+    }
+
+    .inventory-back-btn {
+      flex: 1;
+      text-decoration: none;
+      text-align: center;
+      padding: 15px;
+      border-radius: 15px;
+      background: #0d6efd;
+      color: white;
+      font-weight: bold;
+    }
+
+    .inventory-back-btn:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 600px) {
+      .inventory-form-card {
+        padding: 25px;
+      }
+
+      .inventory-form-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body class="inventory-page">
+  <div class="inventory-form-card">
+    <h1 class="inventory-title"><%= title %></h1>
+    <form action="<%= product ? '/update/' + product.id : '/product/save' %>" method="POST">
+      <div class="inventory-field">
+        <label class="inventory-label">Product Name</label>
+        <input class="inventory-input" type="text" name="name" placeholder="Enter Product Name" value="<%= product ? product.name : '' %>" required>
+      </div>
+      <div class="inventory-field">
+        <label class="inventory-label">Category</label>
+        <input class="inventory-input" type="text" name="category" placeholder="Enter Category" value="<%= product ? product.category : '' %>" required>
+      </div>
+      <div class="inventory-field">
+        <label class="inventory-label">Quantity</label>
+        <input class="inventory-input" type="number" name="quantity" placeholder="Enter Quantity" value="<%= product ? product.quantity : '' %>" required>
+      </div>
+      <div class="inventory-field">
+        <label class="inventory-label">Price</label>
+        <input class="inventory-input" type="number" name="price" placeholder="Enter Price" value="<%= product ? product.price : '' %>" required>
+      </div>
+      <div class="inventory-form-actions">
+        <button type="submit" class="inventory-submit inventory-save-btn"><%= product ? 'Update Product' : 'Add Product' %></button>
+        <a href="/inventory" class="inventory-back-btn">Back</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
